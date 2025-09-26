@@ -1,16 +1,13 @@
-# This is a sample Python script.
+from my_agent.agent import agent
 
-# Press Shift+F10 to execute it or replace it with your code.
-# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
+def main():
+    print("🤖 Local Agent Ready! Type 'quit' to exit.")
+    while True:
+        user_input = input("Ask me anything: ")
+        if user_input.lower() in ["quit", "exit"]:
+            break
+        answer = agent(user_input)
+        print(answer)
 
-
-def print_hi(name):
-    # Use a breakpoint in the code line below to debug your script.
-    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
-
-
-# Press the green button in the gutter to run the script.
-if __name__ == '__main__':
-    print_hi('PyCharm')
-
-# See PyCharm help at https://www.jetbrains.com/help/pycharm/
+if __name__ == "__main__":
+    main()
