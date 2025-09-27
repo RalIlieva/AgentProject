@@ -1,6 +1,7 @@
 import requests
 import math
 
+
 def calculator_tool(expression: str) -> str:
     """
     Safely evaluate a math expression.
