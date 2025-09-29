@@ -94,15 +94,34 @@ HEADERS = {
 
 
 def wikipedia_tool(query: str) -> str:
-    """Fetch a summary from Wikipedia using REST API with headers."""
+    """Search Wikipedia first, then fetch a summary."""
     try:
-        query_encoded = urllib.parse.quote(query, safe="")
-        url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{query_encoded}"
-        resp = requests.get(url, headers=HEADERS, timeout=5)
-        if resp.status_code == 200:
-            data = resp.json()
-            return data.get("extract", "No summary found.")
-        return f"Error: {resp.status_code} from Wikipedia."
+        search_url = "https://en.wikipedia.org/w/api.php"
+        params = {
+            "action": "opensearch",
+            "search": query,
+            "limit": 1,
+            "namespace": 0,
+            "format": "json",
+        }
+        resp = requests.get(search_url, params=params, headers=HEADERS, timeout=5)
+        if resp.status_code != 200:
+            return f"Error: {resp.status_code} during search."
+
+        data = resp.json()
+        titles = data[1]
+        if not titles:
+            return f"No Wikipedia results for '{query}'."
+
+        title = titles[0]
+        url_title = urllib.parse.quote(title, safe="")
+        summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{url_title}"
+
+        s = requests.get(summary_url, headers=HEADERS, timeout=5)
+        if s.status_code == 200:
+            jd = s.json()
+            return jd.get("extract", "No summary found.")
+        return f"Error: {s.status_code} from Wikipedia."
     except Exception as e:
         return f"Error: {e}"
 
