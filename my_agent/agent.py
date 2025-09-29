@@ -89,7 +89,7 @@ def calculator_tool(expression: str) -> str:
 
 # ---------- Wikipedia ----------
 HEADERS = {
-    "User-Agent": "LocalAgent/1.0 (https://github.com/yourusername/yourrepo)"
+    "User-Agent": "LocalAgent/1.0 (https://github.com/RalIlieva/AgentProject)"
 }
 
 
@@ -143,8 +143,6 @@ if __name__ == "__main__":
         if q.lower() in ["quit", "exit"]:
             break
         print(agent(q))
-
-
 
 
 # Initial version
