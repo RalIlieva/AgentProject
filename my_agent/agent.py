@@ -20,7 +20,9 @@ def calculator_tool(expression: str) -> str:
 
 
 def wikipedia_tool(query: str) -> str:
-    """Search Wikipedia using `action=query` and fetch summary."""
+    """
+    Search Wikipedia using `action=query` and fetch summary.
+    """
     try:
         search_url = "https://en.wikipedia.org/w/api.php"
         params = {
