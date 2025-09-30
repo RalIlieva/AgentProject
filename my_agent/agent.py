@@ -55,7 +55,9 @@ def wikipedia_tool(query: str) -> str:
 
 
 def agent(query: str) -> str:
-    """Decide which tool to use."""
+    """
+    Decide which tool to use.
+    """
     math_symbols = set("0123456789+-*/().^")
     if any(ch in query for ch in math_symbols):
         return f"[Calculator] {calculator_tool(query)}"
