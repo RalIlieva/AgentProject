@@ -2,7 +2,9 @@ import requests
 import math
 import urllib.parse
 
-HEADERS = {"User-Agent": "LocalAgent/1.0 (https://github.com/RalIlieva/yourrepo)"}
+HEADERS = {
+    "User-Agent": "LocalAgent/1.0 (https://github.com/RalIlieva/yourrepo)"
+}
 
 
 def calculator_tool(expression: str) -> str:
