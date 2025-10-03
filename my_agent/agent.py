@@ -11,7 +11,9 @@ def calculator_tool(expression: str) -> str:
     """
     Safely evaluate a math expression.
     """
-    allowed_names = {k: v for k, v in math.__dict__.items() if not k.startswith("__")}
+    allowed_names = {
+        k: v for k, v in math.__dict__.items() if not k.startswith("__")
+    }
     try:
         result = eval(expression, {"__builtins__": {}}, allowed_names)
         return str(result)
