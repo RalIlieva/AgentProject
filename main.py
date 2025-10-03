@@ -1,5 +1,6 @@
 from my_agent.agent import agent
 
+
 def main():
     print("🤖 Local Agent Ready! Type 'quit' to exit.")
     while True:
