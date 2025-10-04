@@ -3,7 +3,9 @@ import math
 import urllib.parse
 
 HEADERS = {
-    "User-Agent": "LocalAgent/1.0 (https://github.com/RalIlieva/yourrepo)"
+    "User-Agent": "LocalAgent/1.0 ("
+                  "https://github.com/RalIlieva/yourrepo"
+                  ")"
 }
 
 
