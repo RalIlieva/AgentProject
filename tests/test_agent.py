@@ -1,5 +1,8 @@
+import pytest
 import my_agent.agent as ag
 
+
+# ---------- Calculator Tests ----------
 
 def test_calculator_add():
     assert ag.calculator_tool("2 + 2") == "4"
@@ -9,6 +12,65 @@ def test_calculator_sqrt():
     assert ag.calculator_tool("sqrt(16)") == "4.0"
 
 
-def test_wiki_python():
+def test_calculator_power():
+    assert ag.calculator_tool("2 ** 3") == "8"
+
+
+def test_calculator_invalid_expression():
+    result = ag.calculator_tool("2 +")
+    assert "Error" in result
+
+
+def test_calculator_forbidden_code():
+    result = ag.calculator_tool("__import__('os').system('ls')")
+    assert "Error" in result
+
+
+# ---------- Wikipedia Tests ----------
+
+def test_wikipedia_python():
+    """Should return a real Wikipedia summary."""
     result = ag.wikipedia_tool("Python_(programming_language)")
-    assert "Python" in result or "programming" in result
+    assert isinstance(result, str)
+    assert any(keyword in result for keyword in ["Python", "programming", "language"])
+
+
+def test_wikipedia_invalid_page():
+    """Should handle pages that do not exist."""
+    result = ag.wikipedia_tool("ThisPageShouldNotExist123456789")
+    assert "Error" in result or "No Wikipedia results" in result or "No summary" in result
+
+
+# ---------- Agent Integration Tests ----------
+
+def test_agent_calculator_branch():
+    response = ag.agent("5 * 5")
+    assert response.startswith("[Calculator]")
+    assert "25" in response
+
+
+def test_agent_wikipedia_branch(monkeypatch):
+    """Mock Wikipedia to isolate from network."""
+    def fake_wiki(query):
+        return "Mock summary for testing."
+
+    monkeypatch.setattr(ag, "wikipedia_tool", fake_wiki)
+
+    response = ag.agent("What is AI?")
+    assert response.startswith("[Wikipedia]")
+    assert "Mock summary" in response
+
+# import my_agent.agent as ag
+#
+#
+# def test_calculator_add():
+#     assert ag.calculator_tool("2 + 2") == "4"
+#
+#
+# def test_calculator_sqrt():
+#     assert ag.calculator_tool("sqrt(16)") == "4.0"
+#
+#
+# def test_wiki_python():
+#     result = ag.wikipedia_tool("Python_(programming_language)")
+#     assert "Python" in result or "programming" in result
