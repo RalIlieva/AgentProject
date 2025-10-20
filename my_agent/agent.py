@@ -32,9 +32,9 @@ def wikipedia_tool(query: str) -> str:
         params = {
             "action": "query",
             "list": "search",
-            "srsearch": query,
+            "search": query,
             "format": "json",
-            "srlimit": 1,
+            "limit": 1,
         }
         r = requests.get(search_url, params=params, headers=HEADERS, timeout=5)
         if r.status_code != 200:
