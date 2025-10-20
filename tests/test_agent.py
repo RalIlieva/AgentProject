@@ -32,7 +32,9 @@ def test_wikipedia_python():
     """Should return a real Wikipedia summary."""
     result = ag.wikipedia_tool("Python_(programming_language)")
     assert isinstance(result, str)
-    assert any(keyword in result for keyword in ["Python", "programming", "language"])
+    assert any(
+        keyword in result for keyword in ["Python", "programming", "language"]
+    )
 
 
 def test_wikipedia_invalid_page():
