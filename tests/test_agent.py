@@ -40,7 +40,9 @@ def test_wikipedia_python():
 
 
 def test_wikipedia_invalid_page():
-    """Should handle pages that do not exist."""
+    """
+    Should handle pages that do not exist.
+    """
     result = ag.wikipedia_tool("ThisPageShouldNotExist123456789")
     assert "Error" in result or "No Wikipedia results" in result \
            or "No summary" in result
