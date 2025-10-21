@@ -29,7 +29,9 @@ def test_calculator_forbidden_code():
 # ---------- Wikipedia Tests ----------
 
 def test_wikipedia_python():
-    """Should return a real Wikipedia summary."""
+    """
+    Should return a real Wikipedia summary.
+    """
     result = ag.wikipedia_tool("Python_(programming_language)")
     assert isinstance(result, str)
     assert any(
