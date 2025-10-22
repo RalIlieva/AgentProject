@@ -10,6 +10,7 @@ def test_calculator_add():
 
 
 def test_calculator_sqrt():
+    """Test calculator's square function"""
     assert ag.calculator_tool("sqrt(16)") == "4.0"
 
 
