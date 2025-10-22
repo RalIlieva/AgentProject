@@ -15,6 +15,7 @@ def test_calculator_sqrt():
 
 
 def test_calculator_power():
+    """Test calculator's power function"""
     assert ag.calculator_tool("2 ** 3") == "8"
 
 
