@@ -20,6 +20,7 @@ def test_calculator_power():
 
 
 def test_calculator_invalid_expression():
+    """Test calculator when invalid expression received. Should result in error"""
     result = ag.calculator_tool("2 +")
     assert "Error" in result
 
