@@ -26,6 +26,7 @@ def test_calculator_invalid_expression():
 
 
 def test_calculator_forbidden_code():
+    """Test forbidden code"""
     result = ag.calculator_tool("__import__('os').system('ls')")
     assert "Error" in result
 
