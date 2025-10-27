@@ -25,7 +25,8 @@ def test_calculator_invalid_expression():
 
     This test provides an incomplete expression ("2 +") which should raise
     an error during evaluation. The function is expected to return a string
-    containing the word "Error" instead of crashing or returning an incorrect result.
+    containing the word "Error" instead of crashing or
+    returning an incorrect result.
     """
     result = ag.calculator_tool("2 +")
     assert "Error" in result
