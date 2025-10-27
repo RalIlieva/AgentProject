@@ -34,7 +34,12 @@ def test_calculator_invalid_expression():
 
 def test_calculator_forbidden_code():
     """
-    Test forbidden code
+    Test that the calculator_tool prevents execution of unsafe or malicious code.
+
+    This test attempts to execute a dangerous expression that would normally
+    invoke the operating system if Python's built-in functions were available.
+    The calculator_tool should block such access and return an error message
+    instead of executing the command.
     """
     result = ag.calculator_tool("__import__('os').system('ls')")
     assert "Error" in result
