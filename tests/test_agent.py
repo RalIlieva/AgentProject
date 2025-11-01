@@ -82,7 +82,9 @@ def test_agent_calculator_branch():
 
 
 def test_agent_wikipedia_branch(monkeypatch):
-    """Mock Wikipedia to isolate from network."""
+    """
+    Mock Wikipedia to isolate from network.
+    """
     def fake_wiki(query):
         return "Mock summary for testing."
 
