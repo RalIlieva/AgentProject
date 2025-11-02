@@ -99,7 +99,3 @@ def test_agent_wikipedia_branch(monkeypatch):
 #
 # def test_calculator_add():
 #     assert ag.calculator_tool("2 + 2") == "4"
-#
-#
-# def test_calculator_sqrt():
-#     assert ag.calculator_tool("sqrt(16)") == "4.0"
