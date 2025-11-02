@@ -93,9 +93,3 @@ def test_agent_wikipedia_branch(monkeypatch):
     response = ag.agent("What is AI?")
     assert response.startswith("[Wikipedia]")
     assert "Mock summary" in response
-
-# import my_agent.agent as ag
-#
-#
-# def test_calculator_add():
-#     assert ag.calculator_tool("2 + 2") == "4"
