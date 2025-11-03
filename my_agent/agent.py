@@ -47,7 +47,8 @@ def wikipedia_tool(query: str) -> str:
 
         title = search_results[0]["title"]
         url_title = urllib.parse.quote(title, safe="")
-        summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{url_title}"
+        summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/" \
+                      f"{url_title}"
 
         s = requests.get(summary_url, headers=HEADERS, timeout=5)
         if s.status_code == 200:
