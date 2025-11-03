@@ -73,7 +73,7 @@ def test_wikipedia_invalid_page():
            or "No summary" in result
 
 
-# ---------- Agent Integration Tests ----------
+# Agent Integration Tests
 
 def test_agent_calculator_branch():
     response = ag.agent("5 * 5")
