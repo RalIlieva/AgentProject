@@ -51,7 +51,7 @@ def test_calculator_forbidden_code():
     assert "Error" in result
 
 
-# ---------- Wikipedia Tests ----------
+# Wikipedia Tests ----------
 
 def test_wikipedia_python():
     """
