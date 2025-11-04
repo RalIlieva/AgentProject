@@ -2,7 +2,7 @@
 import my_agent.agent as ag
 
 
-# ---------- Calculator Tests ----------
+# Calculator Tests ----------
 
 def test_calculator_add():
     """
