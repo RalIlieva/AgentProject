@@ -3,7 +3,6 @@ import my_agent.agent as ag
 
 
 # Calculator Tests
-
 def test_calculator_add():
     """
     Check calculator's addition function
