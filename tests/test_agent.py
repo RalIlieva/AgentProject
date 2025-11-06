@@ -27,7 +27,6 @@ def test_calculator_power():
 def test_calculator_invalid_expression():
     """
     Test that the calculator_tool correctly handles invalid math expressions.
-
     This test provides an incomplete expression ("2 +") - it should raise
     an error during evaluation. The function is expected to return a string
     containing the word "Error" instead of crashing or
