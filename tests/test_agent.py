@@ -80,7 +80,7 @@ def test_agent_calculator_branch():
        the agent should detect it as a math expression, delegate it to the
        calculator_tool, and return a response prefixed with "[Calculator]".
        The response should also include the correct evaluated result.
-       """
+    """
     response = ag.agent("5 * 5")
     assert response.startswith("[Calculator]")
     assert "25" in response
