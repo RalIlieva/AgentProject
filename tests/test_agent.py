@@ -76,7 +76,8 @@ def test_agent_calculator_branch():
     """
        Test that the agent correctly routes mathematical queries
        to the calculator tool.
-       When the input query contains numeric or arithmetic symbols (e.g., "5 * 5"),
+       When the input query contains numeric or arithmetic symbols
+       (e.g., "5 * 5"),
        the agent should detect it as a math expression, delegate it to the
        calculator_tool, and return a response prefixed with "[Calculator]".
        The response should also include the correct evaluated result.
